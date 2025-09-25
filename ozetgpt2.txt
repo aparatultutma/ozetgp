@@ -1,0 +1,12 @@
+OZETGPT2 - Sohbet Geçmişi (Otomatik Döküm)
+
+Başlangıç: 2025-09-25 08:44:00
+Kullanıcı: @aparatultutma
+
+---
+
+[Sohbetin tam dökümü burada yer alacak. Tüm mesajlar, strateji tartışmaları, kültür notları, illüstrasyon ve UI önerileri, teknik rehberler, Railway deploy adımları, API örnekleri vb.]
+
+---
+
+Not: Bu dosya, ozetgpt projesi kapsamındaki çalışmanın ve sohbetin tam arşivini içerir.

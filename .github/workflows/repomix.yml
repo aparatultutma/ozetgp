@@ -1,0 +1,51 @@
+name: Repomix
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: write  # repomix.md'yi commitlemek için
+
+jobs:
+  build-repomix:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+
+      - name: (İsteğe bağlı) .repomixignore oluştur
+        run: |
+          if [ ! -f ".repomixignore" ]; then
+            cat > .repomixignore <<'EOF'
+*.log
+*.zip
+dist/
+build/
+.cache/
+node_modules/
+data/**/*
+EOF
+          fi
+
+      - name: Repomix çalıştır
+        run: |
+          npx repomix@latest \
+            --style markdown \
+            --compress \
+            --top-files-len 20 \
+            -o repomix.md
+
+      - name: repomix.md'yi commit et
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add repomix.md .repomixignore || true
+          git commit -m "chore: update repomix.md [skip ci]" || echo "No changes to commit"
+          git push
